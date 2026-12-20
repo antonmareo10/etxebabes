@@ -244,3 +244,4 @@ summary { cursor: pointer; font-weight: 650; color: var(--brand-2); min-height: 
 .hb__l--wide { white-space: nowrap; }
 #chart-decade .hb__row { grid-template-columns: 4.7rem 1fr minmax(3.5rem, auto); }
 @media (max-width: 520px) { #chart-decade .hb__row { grid-template-columns: 4.7rem 1fr; } }
+.nowrap { white-space: nowrap; }

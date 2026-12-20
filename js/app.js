@@ -233,7 +233,7 @@ function pintarPrevision() {
   el.innerHTML = `<div class="table-wrap"><table class="tbl">
     <caption>${esc(t('fc_caption'))}</caption>
     <thead><tr><th scope="col">${esc(t('fc_city'))}</th>${p.dias.map((d) => { const n = nombreDia(d); return `<th scope="col">${esc(n.rel || n.sem)}</th>`; }).join('')}</tr></thead>
-    <tbody>${CIUDADES.map((c) => `<tr><th scope="row">${esc(c[estado.lang])}</th>${p.dias.map((d) => `<td>${d.ciudades[c.cod] ? temps(d.ciudades[c.cod]) : '–'}</td>`).join('')}</tr>`).join('')}</tbody>
+    <tbody>${CIUDADES.map((c) => `<tr><th scope="row">${esc(c[estado.lang])}</th>${p.dias.map((d) => `<td class="nowrap">${d.ciudades[c.cod] ? temps(d.ciudades[c.cod]) : '–'}</td>`).join('')}</tr>`).join('')}</tbody>
   </table></div><p class="muted">${esc(t('fc_done', { d: fechaHecho(p.hecho) }))}</p>`;
 }
 
