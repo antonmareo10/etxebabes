@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="eu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EtxeBabes · Prototipoa · Prototipo</title>
+<meta name="description" content="EtxeBabes ideiaren prototipoa: beroaren eta hotzaren arriskua, etxez etxe. Prototipo de la idea EtxeBabes: el riesgo de calor y frío, casa por casa. Datos abiertos de Euskadi.">
+<meta name="theme-color" content="#14361f">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/app.css">
+<meta property="og:title" content="EtxeBabes · Prototipoa · Prototipo">
+<meta property="og:description" content="Beroaren eta hotzaren arriskua, etxez etxe · El riesgo de calor y frío, casa por casa.">
+<meta property="og:type" content="website">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Joan eduki nagusira</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="./">
+      <span class="brand__mark" aria-hidden="true"><i class="la"></i><i class="lc"></i><i class="le"></i><i class="lg"></i></span>
+      <span class="brand__name">EtxeBabes</span>
+      <span class="badge" data-i18n="proto_badge">Prototipoa</span>
+    </a>
+    <nav class="lang" aria-labelledby="lang-label">
+      <span id="lang-label" class="sr-only" data-i18n="lang_label">Hizkuntza</span>
+      <button type="button" class="lang__btn" data-lang="eu" lang="eu" aria-pressed="true">Euskara</button>
+      <button type="button" class="lang__btn" data-lang="es" lang="es" aria-pressed="false">Castellano</button>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__in">
+      <div class="hero__text">
+        <p class="kicker" data-i18n="hero_kicker">Prototipoa · Open Data Euskadi 2026 lehiaketa</p>
+        <h1 id="hero-title" data-i18n="hero_title">Beroaren eta hotzaren arriskua, etxez etxe</h1>
+        <p class="lead" data-i18n="hero_lead"></p>
+        <p class="proto" data-i18n="proto_note"></p>
+      </div>
+      <section class="fc card" aria-labelledby="fc-title">
+        <h2 id="fc-title" data-i18n="fc_title">Euskalmeten iragarpena</h2>
+        <div id="fc-body"><p class="muted" data-i18n="fc_loading">Iragarpena kargatzen…</p></div>
+      </section>
+    </div>
+  </section>
+
+  <section class="search wrap" aria-labelledby="form-title">
+    <form id="form" class="card form" novalidate>
+      <h2 id="form-title" data-i18n="form_title">Bilatu atari bat</h2>
+      <div class="form__grid">
+        <div class="field field--muni">
+          <label for="muni" data-i18n="f_muni">Udalerria</label>
+          <input id="muni" name="muni" list="muni-list" autocomplete="off" required data-i18n-ph="f_muni_ph" aria-describedby="muni-err">
+          <datalist id="muni-list"></datalist>
+          <p class="err" id="muni-err" hidden></p>
+        </div>
+        <div class="field field--street">
+          <label for="street" data-i18n="f_street">Kalea</label>
+          <input id="street" name="street" autocomplete="off" required minlength="3" data-i18n-ph="f_street_ph" aria-describedby="street-hint street-err">
+          <p class="hint" id="street-hint" data-i18n="f_street_hint"></p>
+          <p class="err" id="street-err" hidden></p>
+        </div>
+        <div class="field field--num">
+          <label for="num"><span data-i18n="f_number">Zenbakia</span> <span class="opt" data-i18n="f_number_hint">Aukerakoa</span></label>
+          <input id="num" name="num" inputmode="numeric" autocomplete="off" maxlength="6">
+        </div>
+        <div class="field field--go">
+          <button type="submit" class="btn btn--go" data-i18n="f_submit">Bilatu</button>
+        </div>
+      </div>
+      <p class="examples"><span data-i18n="examples">Probatu adibide batekin:</span>
+        <button type="button" class="chip" data-ex="48020|Licenciado Poza|69">Licenciado Poza 69, Bilbao</button>
+        <button type="button" class="chip" data-ex="01059|Florida|">Florida, Vitoria-Gasteiz</button>
+        <button type="button" class="chip" data-ex="20069|Easo|">Easo, Donostia</button>
+      </p>
+    </form>
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div id="results" class="results"></div>
+  </section>
+
+  <section class="data" aria-labelledby="data-title">
+    <div class="wrap">
+      <p class="kicker kicker--light" data-i18n="data_kicker">Euskadi, datuetan</p>
+      <h2 id="data-title" data-i18n="data_title">Ziurtagiria duten hamar etxebizitzatik bederatzi E, F edo G letrakoak dira</h2>
+      <div class="bigstat">
+        <p class="bigstat__n" id="big-n">% 92</p>
+        <p class="bigstat__t" id="big-t"></p>
+      </div>
+      <div class="charts">
+        <figure class="chart card" id="chart-dist"></figure>
+        <figure class="chart card" id="chart-decade"></figure>
+      </div>
+      <p class="note" id="chart-note"></p>
+    </div>
+  </section>
+
+  <section class="how wrap" aria-labelledby="how-title">
+    <h2 id="how-title" data-i18n="how_title">Nola kalkulatzen da indizea?</h2>
+    <div class="how__cols">
+      <div>
+        <ol class="steps">
+          <li data-i18n="how_1"></li>
+          <li data-i18n="how_2"></li>
+          <li data-i18n="how_3"></li>
+          <li data-i18n="how_4"></li>
+        </ol>
+        <p class="muted" data-i18n="how_warn"></p>
+      </div>
+      <div>
+        <h3 data-i18n="limits_title">Prototipoaren mugak</h3>
+        <ul class="limits">
+          <li data-i18n="lim_1"></li>
+          <li data-i18n="lim_2"></li>
+          <li data-i18n="lim_3"></li>
+          <li data-i18n="lim_4"></li>
+          <li data-i18n="lim_5"></li>
+          <li data-i18n="lim_6"></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <h2 class="foot__h" data-i18n="about_title">Prototipo honi buruz</h2>
+    <p data-i18n="about"></p>
+    <p data-i18n="privacy"></p>
+    <p data-i18n="a11y"></p>
+    <h2 class="foot__h foot__h--2" data-i18n="sources_title">Datu-iturriak</h2>
+    <ul class="srcs">
+      <li><a href="https://opendata.euskadi.eus/api-energy-efficiency/" rel="noopener" data-i18n="src_cert">Energia-eraginkortasunaren ziurtagirien APIa</a> <span data-i18n="src_cert_how"></span></li>
+      <li><a href="https://opendata.euskadi.eus/catalogo/-/registro-de-certificados-de-eficiencia-energetica-de-euskadi/" rel="noopener" data-i18n="src_reg">Energia-eraginkortasunaren ziurtagirien erregistroa</a> <span data-i18n="src_reg_how"></span></li>
+      <li><a href="https://opendata.euskadi.eus/catalogo/-/prediccion-meteorologica-actual/" rel="noopener" data-i18n="src_met">Euskalmet: egungo iragarpen meteorologikoa</a> <span data-i18n="src_met_how"></span></li>
+      <li><a href="https://opendata.euskadi.eus/api-udalmap/" rel="noopener" data-i18n="src_udal">Udalmapen APIa</a> <span data-i18n="src_udal_how"></span></li>
+      <li><a href="https://opendata.euskadi.eus/api-nora/" rel="noopener" data-i18n="src_nora">NORA informazio geografikoaren APIa</a> <span data-i18n="src_nora_how"></span></li>
+      <li><a href="https://opendata.euskadi.eus/api-directory/" rel="noopener" data-i18n="src_dir">Direktorioaren APIa</a> <span id="src-dir-how"></span></li>
+    </ul>
+    <p><span data-i18n="license_txt"></span> <a href="https://creativecommons.org/licenses/by/4.0/deed.eu" rel="noopener license" id="cc-link">CC BY 4.0</a>.</p>
+    <p><span data-i18n="base_txt">Oinarri teknikoa:</span> <a href="https://etxekontu.vercel.app/" rel="noopener">Etxekontu</a>. <span data-i18n="author"></span></p>
+  </div>
+</footer>
+<noscript><p class="wrap">Webgune honek JavaScript behar du · Esta web necesita JavaScript.</p></noscript>
+</body>
+</html>

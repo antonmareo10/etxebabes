@@ -1,0 +1,13 @@
+{
+  "name": "etxebabes-prototipo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "EtxeBabes ideiaren prototipoa · Prototipo de la idea EtxeBabes",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "datos": "python scripts/datos.py"
+  },
+  "engines": { "node": ">=22" }
+}
